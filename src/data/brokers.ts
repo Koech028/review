@@ -7,35 +7,54 @@ export interface Broker {
   minDeposit: string;
   platforms: string[];
   syntheticIndices: boolean;
+  syntheticIndicesAvailable: string[];
   spreadFrom: string;
   leverage: string;
   featured: boolean;
   website: string;
+  overview: string;
   pros: string[];
   cons: string[];
-  overview: string;
   accountTypes: string[];
   depositMethods: string[];
   withdrawalMethods: string[];
   customerSupport: string;
   assets: string[];
+  restrictedCountries: string[];
 }
 
 export const brokers: Broker[] = [
   {
     id: "deriv",
     name: "Deriv",
-    logo: "🟥",
-    rating: 4.8,
+    logo: "/deriv.jpg",
+    rating: 4.4,
     regulators: ["MFSA", "LFSA", "VFSC"],
     minDeposit: "$5",
     platforms: ["MT5", "Deriv X", "Deriv GO", "SmartTrader", "DBot"],
     syntheticIndices: true,
+    syntheticIndicesAvailable: [
+      "volatility Indices",
+      "Crash/Boom Indices",
+      "Step Indices",
+      "Jump indices",
+      "Volatility Switch Indices",
+      "Range Break Indices",
+      "Daily Reset Indices",
+      "Multi step Indices",
+      "Drift Switching Indices",
+      "DEX Indices",
+      "Hybrid Indices",
+      "Skew Step Indices",
+      "Trek Indices",
+      "Stable spread instruments"
+    ],
     spreadFrom: "0.0 pips",
     leverage: "Up to 1:1000",
     featured: true,
-    website: "https://deriv.com",
-    overview: "Deriv is a pioneering online broker specializing in synthetic indices and binary options trading. With over 20 years of experience under its previous brand Binary.com, Deriv has established itself as a trusted platform offering 24/7 trading on synthetic markets. The broker is well-regulated and provides innovative trading tools including automated trading bots and various proprietary platforms alongside MT5.",
+    website: "https://track.deriv.com/_MlxnNQr550a2vdm9PpHVCmNd7ZgqdRLk/1/",
+    overview:
+      "Deriv is a pioneering online broker specializing in synthetic indices and binary options trading. With over 20 years of experience under its previous brand Binary.com, Deriv has established itself as a trusted platform offering 24/7 trading on synthetic markets. The broker is well-regulated and provides innovative trading tools including automated trading bots and various proprietary platforms alongside MT5.",
     pros: [
       "24/7 synthetic indices trading availability",
       "100+ synthetic assets available",
@@ -55,22 +74,29 @@ export const brokers: Broker[] = [
     depositMethods: ["Credit/Debit Cards", "Bank Transfer", "E-wallets", "Crypto"],
     withdrawalMethods: ["Bank Transfer", "E-wallets", "Crypto"],
     customerSupport: "24/7 Live Chat, Email Support, Phone (limited hours)",
-    assets: ["Synthetic Indices", "Forex", "Cryptocurrencies", "Stock Indices", "Commodities"]
+    assets: ["Synthetic Indices", "Forex", "Cryptocurrencies", "Stock Indices", "Commodities"],
+    restrictedCountries: ["USA", "Canada", "Hong Kong", "Israel", "Malaysia", "Paraguay"]
   },
   {
     id: "vantage",
     name: "Vantage",
-    logo: "🟦",
+    logo: "/vantage.jpg",
     rating: 4.5,
     regulators: ["ASIC", "FCA", "CIMA"],
-    minDeposit: "$50",
+    minDeposit: "$5",
     platforms: ["MT4", "MT5", "TradingView", "Vantage App"],
     syntheticIndices: true,
+    syntheticIndicesAvailable: [
+      "FixedStep Index",
+      "SpikeUP",
+      "SpikeDown"
+    ],
     spreadFrom: "0.0 pips",
     leverage: "Up to 1:500",
     featured: false,
-    website: "https://www.vantagemarkets.com",
-    overview: "Vantage is a multi-asset broker that has expanded into synthetic indices trading. Known for its tight spreads and strong regulatory framework, Vantage offers a professional trading environment with access to both traditional and synthetic markets. The broker provides excellent trading conditions and has recently added synthetic indices to its product lineup.",
+    website: "https://vigco.co/fqQR73",
+    overview:
+      "Vantage is a multi-asset broker that has expanded into synthetic indices trading. Known for its tight spreads and strong regulatory framework, Vantage offers a professional trading environment with access to both traditional and synthetic markets. The broker provides excellent trading conditions and has recently added synthetic indices to its product lineup.",
     pros: [
       "Strong regulation (ASIC, FCA)",
       "Tight spreads from 0.0 pips",
@@ -89,22 +115,33 @@ export const brokers: Broker[] = [
     depositMethods: ["Credit/Debit Cards", "Bank Transfer", "E-wallets"],
     withdrawalMethods: ["Bank Transfer", "E-wallets", "Credit/Debit Cards"],
     customerSupport: "24/5 Live Chat, Email Support, Phone",
-    assets: ["Forex", "Synthetic Indices", "Indices", "Commodities", "Cryptocurrencies", "Shares"]
+    assets: ["Forex", "Synthetic Indices", "Indices", "Commodities", "Cryptocurrencies", "Shares"],
+    restrictedCountries: ["China", "USA", "Canada","Syria"]
   },
   {
     id: "weltrade",
     name: "Weltrade",
-    logo: "🟩",
-    rating: 4.2,
+    logo: "/weltrade.jpg",
+    rating: 4.6,
     regulators: ["FSA (St. Vincent)"],
-    minDeposit: "$25",
+    minDeposit: "$1",
     platforms: ["MT4"],
     syntheticIndices: true,
+    syntheticIndicesAvailable: [
+      "TrendX",
+      "BreakX",
+      "SwwitchX",
+      "FlipX",
+      "PainX/GainX",
+      "SFX Vol.",
+      "FX Vol."
+    ],
     spreadFrom: "1.8 pips",
-    leverage: "Up to 1:1000",
+    leverage: "Up to 1:10000",
     featured: false,
-    website: "https://www.weltrade.com",
-    overview: "Weltrade is a broker that offers synthetic indices trading alongside traditional forex and CFDs. Operating since 2006, Weltrade provides traders with access to continuous synthetic markets with competitive trading conditions. The broker focuses on simplicity and accessibility for traders of all levels.",
+    website: "https://track.gowt.me/visit/?bta=49701&brand=weltrade",
+    overview:
+      "Weltrade is a broker that offers synthetic indices trading alongside traditional forex and CFDs. Operating since 2006, Weltrade provides traders with access to continuous synthetic markets with competitive trading conditions. The broker focuses on simplicity and accessibility for traders of all levels.",
     pros: [
       "Low minimum deposit",
       "High leverage available",
@@ -123,22 +160,31 @@ export const brokers: Broker[] = [
     depositMethods: ["Credit/Debit Cards", "Bank Transfer", "E-wallets", "Crypto"],
     withdrawalMethods: ["Bank Transfer", "E-wallets"],
     customerSupport: "24/5 Email Support, Live Chat",
-    assets: ["Forex", "Synthetic Indices", "Metals", "Energies"]
+    assets: ["Forex", "Synthetic Indices", "Metals", "Energies"],
+    restrictedCountries: ["USA", "Russia", "Canada", "EU", "Belarus"]
   },
   {
     id: "fxprimus",
     name: "FX Primus",
-    logo: "🟨",
-    rating: 4.3,
+    logo: "/primus.jpg",
+    rating: 4.1,
     regulators: ["VFSC", "FSA"],
-    minDeposit: "$100",
+    minDeposit: "$15",
     platforms: ["MT4", "MT5", "cTrader"],
     syntheticIndices: true,
+    syntheticIndicesAvailable: [
+      "Smash",
+      "Boost",
+      "Dynamic",
+      "Pace",
+      "Bounce"
+    ],
     spreadFrom: "0.0 pips",
-    leverage: "Up to 1:1000",
+    leverage: "Up to 1:10,000",
     featured: false,
-    website: "https://fxprimus.com",
-    overview: "FX Primus is an established broker that has incorporated synthetic indices into its product offering. Known for transparent pricing and multiple platform options, FX Primus caters to traders seeking diverse trading instruments including synthetic markets with professional-grade execution.",
+    website: "https://clients.fxprimus.com/en/register?ref=50070409",
+    overview:
+      "FX Primus is an established broker that has incorporated synthetic indices into its product offering. Known for transparent pricing and multiple platform options, FX Primus caters to traders seeking diverse trading instruments including synthetic markets with professional-grade execution.",
     pros: [
       "Multiple platform options including cTrader",
       "Tight spreads available",
@@ -156,22 +202,31 @@ export const brokers: Broker[] = [
     depositMethods: ["Credit/Debit Cards", "Bank Transfer", "E-wallets"],
     withdrawalMethods: ["Bank Transfer", "E-wallets"],
     customerSupport: "24/5 Live Chat, Email, Phone",
-    assets: ["Forex", "Synthetic Indices", "Indices", "Commodities", "Stocks"]
+    assets: ["Forex", "Synthetic Indices", "Indices", "Commodities", "Stocks"],
+    restrictedCountries: ["USA", "Canada", "Belgium", "Japan", "Iran", "Australia", "North Korea", "Russia"]
   },
   {
     id: "rcgmarkets",
     name: "RCG Markets",
-    logo: "🟧",
-    rating: 4.0,
+    logo: "/rcg.jpg",
+    rating: 4.1,
     regulators: ["FSA (St. Vincent)"],
-    minDeposit: "$100",
+    minDeposit: "$3",
     platforms: ["MT4", "MT5"],
     syntheticIndices: true,
+    syntheticIndicesAvailable: [
+      "Smash",
+      "Boost",
+      "Crash 500",
+      "Dynamic",
+      "Bounce"
+    ],
     spreadFrom: "0.0 pips",
-    leverage: "Up to 1:500",
+    leverage: "Up to 1:10,000",
     featured: false,
-    website: "https://www.rcgmarkets.com",
-    overview: "RCG Markets offers synthetic indices trading as part of its diverse product lineup. The broker provides competitive spreads and reliable execution for traders interested in 24/7 synthetic market access. While newer to the synthetic indices space, RCG Markets offers solid trading conditions.",
+    website: "https://portal.rcgmarkets.com/register?ibid=32646521",
+    overview:
+      "RCG Markets offers synthetic indices trading as part of its diverse product lineup. The broker provides competitive spreads and reliable execution for traders interested in 24/7 synthetic market access. While newer to the synthetic indices space, RCG Markets offers solid trading conditions.",
     pros: [
       "Competitive spreads",
       "Both MT4 and MT5 available",
@@ -190,6 +245,7 @@ export const brokers: Broker[] = [
     depositMethods: ["Credit/Debit Cards", "Bank Transfer", "E-wallets"],
     withdrawalMethods: ["Bank Transfer", "E-wallets"],
     customerSupport: "24/5 Live Chat, Email Support",
-    assets: ["Forex", "Synthetic Indices", "Indices", "Commodities", "Cryptocurrencies"]
+    assets: ["Forex", "Synthetic Indices", "Indices", "Commodities", "Cryptocurrencies"],
+    restrictedCountries: ["USA", "UK", "Canada", "Iran", "North Korea", "Myanmar"]
   }
 ];

@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { brokers } from "@/data/brokers";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Globe2, Lock } from "lucide-react";
 
 const Brokers = () => {
   return (
@@ -14,19 +14,35 @@ const Brokers = () => {
 
       <div className="container mx-auto px-4 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Synthetic Indices Broker Reviews</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            Synthetic Indices Broker Reviews
+          </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Comprehensive reviews of the top brokers offering synthetic indices trading. Compare features, spreads, platforms, and more.
+            Comprehensive reviews of the top brokers offering synthetic indices trading. Compare
+            features, spreads, platforms, and more.
           </p>
         </div>
 
         <div className="space-y-8">
           {brokers.map((broker) => (
-            <Card key={broker.id} className="overflow-hidden hover:shadow-xl transition-shadow">
+            <Card
+              key={broker.id}
+              className={`overflow-hidden transition-all duration-300 ${
+                broker.id === "deriv"
+                  ? "border-2 border-[hsl(var(--deriv))] hover:shadow-[0_0_15px_rgba(255,0,100,0.3)]"
+                  : "hover:shadow-lg"
+              }`}
+            >
               <div className="grid md:grid-cols-[auto_1fr_auto] gap-6 p-6">
                 {/* Logo & Rating */}
                 <div className="flex md:flex-col items-center md:items-start gap-4">
-                  <div className="text-6xl">{broker.logo}</div>
+                  <div className="w-20 h-20 flex items-center justify-center">
+                    <img
+                      src={broker.logo}
+                      alt={`${broker.name} logo`}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                   <div className="text-center md:text-left">
                     <div className="text-2xl font-bold text-primary mb-1">⭐ {broker.rating}</div>
                     <div className="text-xs text-muted-foreground">Rating</div>
@@ -46,7 +62,9 @@ const Brokers = () => {
                           <Badge variant="secondary">Synthetic Indices</Badge>
                         )}
                         {broker.regulators.slice(0, 2).map((reg) => (
-                          <Badge key={reg} variant="outline">{reg}</Badge>
+                          <Badge key={reg} variant="outline">
+                            {reg}
+                          </Badge>
                         ))}
                       </div>
                     </div>
@@ -73,6 +91,47 @@ const Brokers = () => {
                     </div>
                   </div>
 
+                  {/* Synthetic Indices Available */}
+                  <div className="mb-4">
+                    <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
+                      <Globe2 className="w-4 h-4 text-primary" />
+                      Synthetic Indices Available
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {broker.syntheticIndicesAvailable.slice(0, 6).map((indexName, idx) => (
+                        <Badge key={idx} variant="outline">
+                          {indexName}
+                        </Badge>
+                      ))}
+                      {broker.syntheticIndicesAvailable.length > 6 && (
+                        <span className="text-xs text-muted-foreground">
+                          +{broker.syntheticIndicesAvailable.length - 6} more
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Restricted Countries */}
+                  <div className="mb-4">
+                    <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
+                      <Lock className="w-4 h-4 text-destructive" />
+                      Restricted Countries
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {broker.restrictedCountries.slice(0, 5).map((country, idx) => (
+                        <Badge key={idx} variant="destructive">
+                          {country}
+                        </Badge>
+                      ))}
+                      {broker.restrictedCountries.length > 5 && (
+                        <span className="text-xs text-muted-foreground">
+                          +{broker.restrictedCountries.length - 5} more
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Pros */}
                   <div className="mb-4">
                     <h4 className="text-sm font-semibold mb-2">Key Advantages:</h4>
                     <div className="grid md:grid-cols-2 gap-1">
@@ -88,18 +147,14 @@ const Brokers = () => {
 
                 {/* Actions */}
                 <div className="flex md:flex-col gap-3">
-                  <Button 
+                  <Button
                     variant={broker.featured ? "deriv" : "default"}
                     className="flex-1 md:flex-none"
                     asChild
                   >
                     <Link to={`/broker/${broker.id}`}>Full Review</Link>
                   </Button>
-                  <Button 
-                    variant="outline"
-                    className="flex-1 md:flex-none"
-                    asChild
-                  >
+                  <Button variant="outline" className="flex-1 md:flex-none" asChild>
                     <a href={broker.website} target="_blank" rel="noopener noreferrer">
                       Visit Broker
                     </a>

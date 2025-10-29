@@ -26,7 +26,13 @@ const Compare = () => {
             <Card key={broker.id}>
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="text-4xl">{broker.logo}</div>
+                  <div className="w-12 h-12 flex items-center justify-center">
+                    <img
+                      src={broker.logo}
+                      alt={`${broker.name} logo`}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                   <div>
                     <CardTitle>{broker.name}</CardTitle>
                     <div className="text-sm text-muted-foreground">⭐ {broker.rating}/5.0</div>
@@ -82,10 +88,19 @@ const Compare = () => {
               {/* Rows */}
               {brokers.map((broker) => (
                 <>
-                  <Card key={`${broker.id}-name`} className={broker.featured ? "border-[hsl(var(--deriv))] border-2" : ""}>
+                  <Card
+                    key={`${broker.id}-name`}
+                    className={broker.featured ? "border-[hsl(var(--deriv))] border-2" : ""}
+                  >
                     <CardContent className="p-4">
                       <div className="flex items-center gap-3">
-                        <div className="text-3xl">{broker.logo}</div>
+                        <div className="w-10 h-10 flex items-center justify-center">
+                          <img
+                            src={broker.logo}
+                            alt={`${broker.name} logo`}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
                         <div>
                           <div className="font-bold">{broker.name}</div>
                           {broker.featured && (
@@ -165,22 +180,17 @@ const Compare = () => {
 
                   <Card key={`${broker.id}-actions`}>
                     <CardContent className="p-4 space-y-2">
-                      <Button 
-                        size="sm" 
+                      <Button
+                        size="sm"
                         variant={broker.featured ? "deriv" : "default"}
                         className="w-full"
                         asChild
                       >
                         <Link to={`/broker/${broker.id}`}>Review</Link>
                       </Button>
-                      <Button 
-                        size="sm" 
-                        variant="outline"
-                        className="w-full"
-                        asChild
-                      >
+                      <Button size="sm" variant="outline" className="w-full" asChild>
                         <a href={broker.website} target="_blank" rel="noopener noreferrer">
-                          Visit
+                          Visit Broker
                         </a>
                       </Button>
                     </CardContent>
@@ -215,7 +225,11 @@ const Compare = () => {
               </li>
             </ul>
             <Button size="lg" variant="deriv" className="w-full" asChild>
-              <a href="https://deriv.com" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://track.deriv.com/_MlxnNQr550a2vdm9PpHVCmNd7ZgqdRLk/1/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Start Trading with Deriv
               </a>
             </Button>

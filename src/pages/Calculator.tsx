@@ -187,7 +187,7 @@ const Calculator = () => {
                       Start trading synthetic indices with Deriv - the leading platform for 24/7 synthetic markets with tight spreads and excellent tools.
                     </p>
                     <Button variant="deriv" className="w-full" asChild>
-                      <a href="https://deriv.com" target="_blank" rel="noopener noreferrer">
+                      <a href="https://track.deriv.com/_MlxnNQr550a2vdm9PpHVCmNd7ZgqdRLk/1/ " target="_blank" rel="noopener noreferrer">
                         Open Deriv Account
                       </a>
                     </Button>
@@ -205,49 +205,82 @@ const Calculator = () => {
                 </CardContent>
               </Card>
             )}
-
-            <Card>
-              <CardHeader>
-                <CardTitle>How to Use</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3 text-sm">
-                <div>
-                  <strong>1. Select Instrument:</strong> Choose the synthetic index you're trading
-                </div>
-                <div>
-                  <strong>2. Enter Contract Size:</strong> Input your lot size (e.g., 1.0 for one standard lot)
-                </div>
-                <div>
-                  <strong>3. Set Entry Price:</strong> The price at which you entered the trade
-                </div>
-                <div>
-                  <strong>4. Set Exit Price:</strong> Your target exit price or current market price
-                </div>
-                <div>
-                  <strong>5. Calculate:</strong> Click calculate to see your pip value and profit/loss
-                </div>
-              </CardContent>
-            </Card>
           </div>
         </div>
 
-        {/* Info Section */}
-        <Card className="mt-12 max-w-4xl mx-auto">
-          <CardHeader>
-            <CardTitle>Understanding Pip Values in Synthetic Indices</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-muted-foreground">
-            <p>
-              A pip (percentage in point) is the smallest price movement in the trading of synthetic indices. Understanding pip values is crucial for effective risk management and position sizing.
-            </p>
-            <p>
-              For synthetic indices, a pip is typically the second decimal place (0.01). The pip value varies based on your contract size and the instrument you're trading.
-            </p>
-            <p>
-              <strong>Pro Tip:</strong> Always calculate your pip value before entering a trade to understand your potential profit or loss per pip movement. This helps you manage risk effectively and set appropriate stop-loss and take-profit levels.
-            </p>
-          </CardContent>
-        </Card>
+        {/* Info Sections - Now properly separated */}
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto mt-12">
+          {/* How to Use Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle>How to Use</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-3 text-sm">
+                <div className="flex items-start gap-3">
+                  <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                    1
+                  </div>
+                  <div>
+                    <strong>Select Instrument:</strong> Choose the synthetic index you're trading
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                    2
+                  </div>
+                  <div>
+                    <strong>Enter Contract Size:</strong> Input your lot size (e.g., 1.0 for one standard lot)
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                    3
+                  </div>
+                  <div>
+                    <strong>Set Entry Price:</strong> The price at which you entered the trade
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                    4
+                  </div>
+                  <div>
+                    <strong>Set Exit Price:</strong> Your target exit price or current market price
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+                    5
+                  </div>
+                  <div>
+                    <strong>Calculate:</strong> Click calculate to see your pip value and profit/loss
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Understanding Pip Values Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Understanding Pip Values</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 text-muted-foreground">
+              <p>
+                A pip (percentage in point) is the smallest price movement in the trading of synthetic indices. Understanding pip values is crucial for effective risk management and position sizing.
+              </p>
+              <p>
+                For synthetic indices, a pip is typically the second decimal place (0.01). The pip value varies based on your contract size and the instrument you're trading.
+              </p>
+              <div className="bg-primary/5 p-4 rounded-lg border border-primary/10">
+                <p className="text-sm font-medium">
+                  <strong>Pro Tip:</strong> Always calculate your pip value before entering a trade to understand your potential profit or loss per pip movement. This helps you manage risk effectively and set appropriate stop-loss and take-profit levels.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
 
       <Footer />
